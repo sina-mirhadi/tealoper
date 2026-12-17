@@ -1,23 +1,567 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TEALOPER | سینا میرهادی — طراح و توسعه‌دهنده وب</title>
-    <meta name="description" content="TEALOPER: طراحی و توسعه وب با تمرکز بر تجربه کاربری، کیفیت فنی و هویت بصری متمایز. نمونه‌کارهای سینا میرهادی." />
-    <link rel="canonical" href="https://tealoper.ir/" />
-    <meta property="og:title" content="TEALOPER | سینا میرهادی" />
-    <meta property="og:description" content="طراحی و توسعه وب با تمرکز بر تجربه کاربری و کیفیت فنی." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tealoper.ir/" />
-    <meta name="theme-color" content="#040917" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- SEO -->
+  <title>سینا میرهادی | برنامه‌نویس</title>
+  <meta name="description" content="سینا میرهادی، برنامه‌نویس وب و نرم‌افزار. برای ارتباط، همکاری و مشاوره در پروژه‌های برنامه‌نویسی از راه‌های ارتباطی زیر استفاده کنید.">
+  <meta name="keywords" content="سینا میرهادی, برنامه نویس, برنامه‌نویس وب, توسعه دهنده وب, فرانت اند, بک اند, فول استک, Sina Mirhadi, Developer">
+  <meta name="author" content="سینا میرهادی">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://YOUR-USERNAME.github.io/">
+  <meta name="theme-color" content="#0E0B09">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="سینا میرهادی">
+  <meta property="og:title" content="سینا میرهادی | برنامه‌نویس">
+  <meta property="og:description" content="سینا میرهادی، برنامه‌نویس وب و نرم‌افزار. راه‌های ارتباطی من را اینجا پیدا کنید.">
+  <meta property="og:url" content="https://YOUR-USERNAME.github.io/">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="سینا میرهادی | برنامه‌نویس">
+  <meta name="twitter:description" content="سینا میرهادی، برنامه‌نویس وب و نرم‌افزار.">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "سینا میرهادی",
+    "alternateName": "Sina Mirhadi",
+    "jobTitle": "برنامه‌نویس",
+    "description": "برنامه‌نویس وب و نرم‌افزار",
+    "url": "https://YOUR-USERNAME.github.io/",
+    "email": "mailto:sinamirhadi.org@gmail.com",
+    "sameAs": [
+      "https://t.me/forexamplesina"
+    ],
+    "knowsAbout": ["Web Development", "Software Development", "Programming"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap">
+
+  <style>
+    :root {
+      --bg: #0E0B09;
+      --ink: #F5EEE3;
+      --muted: rgba(245, 238, 227, 0.66);
+      --accent: #F2B33D;
+      --glass: rgba(255, 255, 255, 0.07);
+      --glass-edge: rgba(255, 255, 255, 0.16);
+      --ease: cubic-bezier(.2, .7, .2, 1);
+
+      --fs-role: clamp(3.4rem, 12vw, 8.5rem);
+      --fs-name: clamp(1rem, 2.6vw, 1.2rem);
+      --btn: clamp(44px, 8vw, 52px);
+      --icon: clamp(16px, 3vw, 19px);
+      --cup-w: 126vw;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, #2A1C10 0%, transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+      min-height: 100dvh;
+      padding:
+        max(env(safe-area-inset-top), 20px)
+        max(env(safe-area-inset-right), 20px)
+        max(env(safe-area-inset-bottom), 20px)
+        max(env(safe-area-inset-left), 20px);
+    }
+
+    /* ---------- Background field ---------- */
+    .field {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .light {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.75;
+    }
+    .light--amber {
+      width: 42vmin; height: 42vmin;
+      background: radial-gradient(circle, #F2B33D 0%, #C7781C 55%, transparent 72%);
+      top: -8%; right: 6%;
+      animation: drift-a 26s ease-in-out infinite;
+    }
+    .light--ember {
+      width: 36vmin; height: 36vmin;
+      background: radial-gradient(circle, #E0623A 0%, #7A2E1B 60%, transparent 74%);
+      top: 30%; left: -8%;
+      animation: drift-b 32s ease-in-out infinite;
+    }
+    .light--teal {
+      width: 30vmin; height: 30vmin;
+      background: radial-gradient(circle, #2F7F78 0%, #163F3C 60%, transparent 74%);
+      top: 18%; right: -2%;
+      opacity: 0.5;
+      animation: drift-c 22s ease-in-out infinite;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0.07) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-edge);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.32),
+        inset 0 -10px 30px rgba(255,255,255,0.04),
+        0 30px 60px -20px rgba(0,0,0,0.6);
+    }
+    .orb--lg { width: 28vmin; height: 28vmin; top: 12%; left: 8%;  animation: float-1 18s ease-in-out infinite; }
+    .orb--md { width: 14vmin; height: 14vmin; top: 50%; right: 9%; animation: float-2 14s ease-in-out infinite; }
+    .orb--sm { width: 8vmin;  height: 8vmin;  top: 20%; right: 24%; animation: float-3 11s ease-in-out infinite; }
+
+    /* ---------- Tea glass: only the rim and top of the glass show ---------- */
+    .cup {
+      position: absolute;
+      left: 50%;
+      width: var(--cup-w);
+      /* rim centre sits about 12vh above the bottom edge (rim is at 14.6% of the drawing) */
+      bottom: calc(12vh - 0.512 * var(--cup-w));
+      transform: translateX(-50%);
+    }
+
+    /* Warm glow cast by the hot tea */
+    .cup::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -10%;
+      width: 110%;
+      height: 60%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at 50% 55%, rgba(242,160,60,0.38) 0%, rgba(242,160,60,0.12) 40%, transparent 70%);
+      filter: blur(30px);
+    }
+
+    .cup-svg {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* ---------- Real-looking steam (turbulence-bent soft wisps) ---------- */
+    .steam {
+      position: absolute;
+      left: 50%;
+      bottom: 78%;
+      width: min(280px, 40vw);
+      height: 66vh;
+      transform: translateX(-50%);
+      filter: url(#smoke);
+      opacity: 0.9;
+    }
+
+    .puff {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 9%);
+      width: 22%;
+      height: 26vh;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255, 244, 226, 0.55), rgba(255, 244, 226, 0.2) 55%, transparent 100%);
+      filter: blur(9px);
+      opacity: 0;
+      animation: steam-up 11s linear infinite;
+    }
+    .puff:nth-child(1) { --dx: -3vh;  animation-delay: 0s;    animation-duration: 10s; }
+    .puff:nth-child(2) { --dx: 4vh;   animation-delay: 1.8s;  animation-duration: 12s; left: calc(50% - 4%); }
+    .puff:nth-child(3) { --dx: -5vh;  animation-delay: 3.6s;  animation-duration: 11s; left: calc(50% - 14%); }
+    .puff:nth-child(4) { --dx: 2vh;   animation-delay: 5.2s;  animation-duration: 13s; left: calc(50% + 1%); }
+    .puff:nth-child(5) { --dx: -2vh;  animation-delay: 7s;    animation-duration: 10.5s; }
+    .puff:nth-child(6) { --dx: 5vh;   animation-delay: 8.6s;  animation-duration: 12.5s; left: calc(50% - 11%); }
+
+    /* ---------- Content ---------- */
+    main {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-bottom: 8vh;
+    }
+
+    h1 { font-weight: inherit; font-size: inherit; }
+
+    /* Clean, crisp lettering */
+    .role {
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--fs-role);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      animation: rise 900ms var(--ease) both;
+    }
+
+    .word {
+      display: inline-block;
+      line-height: 1.2;
+      padding: 0.08em 0.04em 0.24em;
+      background: linear-gradient(180deg, #F4EAD8 0%, #E2D4BC 52%, #C8B79C 100%);
+      -webkit-background-clip: text;
+              background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 22px rgba(0,0,0,0.5));
+    }
+
+    .caret {
+      display: inline-block;
+      width: 0.07em;
+      height: 0.72em;
+      margin-inline-start: 0.1em;
+      background: var(--accent);
+      border-radius: 1px;
+      animation: blink 1.1s steps(1) infinite;
+    }
+
+
+    .name {
+      margin-top: clamp(0.7rem, 2vh, 1.2rem);
+      font-size: var(--fs-name);
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      animation: fade 900ms 140ms ease both;
+    }
+
+    /* ---------- Glass contact buttons ---------- */
+    .links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: clamp(1rem, 2.6vh, 1.5rem);
+      animation: fade 900ms 300ms ease both;
+    }
+
+    .circle {
+      position: relative;
+      width: var(--btn);
+      height: var(--btn);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      text-decoration: none;
+      background: linear-gradient(145deg, rgba(255,255,255,0.20), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.24);
+      backdrop-filter: blur(18px) saturate(130%) brightness(1.12);
+      -webkit-backdrop-filter: blur(18px) saturate(130%) brightness(1.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 0 14px rgba(255,255,255,0.1), 0 12px 30px -12px rgba(0,0,0,0.6);
+    }
+
+    /* Steam fog on the glass: soft milky haze with fine condensation */
+    .circle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 26% 24%, rgba(255,255,255,0.55) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 72% 30%, rgba(255,255,255,0.45) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 78% 70%, rgba(255,255,255,0.5) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 32% 76%, rgba(255,255,255,0.4) 0 0.6px, transparent 1.2px),
+        radial-gradient(ellipse at 38% 30%, rgba(255,255,255,0.30), rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.20) 100%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='3' seed='8'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 -0.28'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+      background-size: auto, auto, auto, auto, auto, 120px 120px;
+      opacity: 0.8;
+    }
+
+    /* Water drop: forms, stretches, then falls under gravity */
+    .circle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      width: 7px;
+      height: 9px;
+      margin-left: -3.5px;
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      background:
+        radial-gradient(circle at 34% 28%, rgba(255,255,255,0.98) 0 15%, rgba(205,235,246,0.5) 38%, rgba(140,190,210,0.3) 72%, rgba(60,90,105,0.4) 100%);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.45);
+      transform-origin: 50% 0;
+      opacity: 0;
+      animation: drop 6s linear infinite;
+    }
+    .links li:nth-child(1) .circle::after { animation-delay: 1.2s;  animation-duration: 6.3s; }
+    .links li:nth-child(2) .circle::after { animation-delay: 3.4s;  animation-duration: 7.1s; }
+    .links li:nth-child(3) .circle::after { animation-delay: 0.3s;  animation-duration: 5.7s; }
+    .links li:nth-child(4) .circle::after { animation-delay: 2.5s;  animation-duration: 6.9s; }
+
+    /* Active links: no hover effect, keyboard focus ring only */
+    .circle--active:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Disabled links: faded, not interactive */
+    .circle--disabled {
+      opacity: 0.28;
+      filter: grayscale(1);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .circle svg {
+      position: relative;
+      width: var(--icon);
+      height: var(--icon);
+      opacity: 0.9;
+      filter: blur(0.45px);
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ---------- Motion ---------- */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes blink {
+      0%, 50%      { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+    @keyframes float-1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33%      { transform: translate(3vmin, -4vmin) rotate(6deg); }
+      66%      { transform: translate(-2vmin, 2vmin) rotate(-4deg); }
+    }
+    @keyframes float-2 {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(-3vmin, -5vmin); }
+    }
+    @keyframes float-3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(2vmin, 3vmin) scale(1.06); }
+    }
+    @keyframes drift-a {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(-6vmin, 5vmin); }
+    }
+    @keyframes drift-b {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(7vmin, -4vmin); }
+    }
+    @keyframes drift-c {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(-4vmin, -6vmin); }
+    }
+
+    /* Steam: starts thin and dense, spreads and thins out as it rises */
+    @keyframes steam-up {
+      0%   { opacity: 0;   transform: translate(0, 0) scale(0.5, 0.6); }
+      12%  { opacity: 1; }
+      65%  { opacity: 0.6; }
+      100% { opacity: 0;   transform: translate(var(--dx), -56vh) scale(2.6, 2.6); }
+    }
+
+    @keyframes drop {
+      0%   { opacity: 0; transform: translateY(0) scale(0.2); animation-timing-function: ease-out; }
+      10%  { opacity: 1; transform: translateY(0) scale(0.6); animation-timing-function: ease-in-out; }
+      42%  { opacity: 1; transform: translateY(1px) scale(1, 1); animation-timing-function: ease-in; }
+      50%  { opacity: 1; transform: translateY(4px) scale(0.86, 1.4); animation-timing-function: cubic-bezier(.55, 0, 1, .6); }
+      82%  { opacity: 0.9; transform: translateY(78px) scale(0.78, 1.55); }
+      90%  { opacity: 0; transform: translateY(96px) scale(0.7, 1.6); }
+      100% { opacity: 0; transform: translateY(96px) scale(0.7, 1.6); }
+    }
+
+
+    @media (max-width: 600px) {
+      .orb--lg { width: 40vmin; height: 40vmin; top: 5%; left: -12%; }
+      .orb--md { width: 20vmin; height: 20vmin; top: 56%; right: -4%; }
+      .steam { height: 56vh; }
+    }
+
+    /* Short screens (landscape phones): sink the glass, lift the content */
+    @media (max-height: 520px) {
+      .cup  { bottom: calc(3vh - 0.512 * var(--cup-w)); }
+      main  { padding-bottom: 20vh; }
+      .steam { height: 50vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .steam, .circle::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Filters: smoke turbulence -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="smoke" x="-60%" y="-20%" width="220%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="3" seed="11" result="noise">
+        <animate attributeName="baseFrequency" dur="26s" values="0.006 0.018;0.009 0.024;0.006 0.018" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="110" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </svg>
+
+  <!-- Decorative field -->
+  <div class="field" aria-hidden="true">
+    <span class="light light--amber"></span>
+    <span class="light light--ember"></span>
+    <span class="light light--teal"></span>
+    <span class="orb orb--lg"></span>
+    <span class="orb orb--md"></span>
+    <span class="orb orb--sm"></span>
+
+    <!-- Tea glass -->
+    <div class="cup">
+      <svg class="cup-svg" viewBox="0 0 800 480" focusable="false">
+        <defs>
+          <!-- tea colour: bright backlit top, deeper below -->
+          <linearGradient id="teaBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0"   stop-color="#E0953C"/>
+            <stop offset="0.25" stop-color="#C16A1F"/>
+            <stop offset="1"   stop-color="#5E2B0B"/>
+          </linearGradient>
+          <!-- cylinder shading: darker toward the glass edges -->
+          <linearGradient id="edgeShade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0"    stop-color="#000" stop-opacity="0.55"/>
+            <stop offset="0.12" stop-color="#000" stop-opacity="0.1"/>
+            <stop offset="0.5"  stop-color="#000" stop-opacity="0"/>
+            <stop offset="0.88" stop-color="#000" stop-opacity="0.12"/>
+            <stop offset="1"    stop-color="#000" stop-opacity="0.6"/>
+          </linearGradient>
+          <radialGradient id="teaSurface" cx="0.5" cy="0.35" r="0.65">
+            <stop offset="0"   stop-color="#EDAA55"/>
+            <stop offset="0.55" stop-color="#B8651F"/>
+            <stop offset="1"   stop-color="#6A310D"/>
+          </radialGradient>
+          <linearGradient id="glassWall" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0"   stop-color="#fff" stop-opacity="0.16"/>
+            <stop offset="0.1" stop-color="#fff" stop-opacity="0.03"/>
+            <stop offset="0.9" stop-color="#fff" stop-opacity="0.03"/>
+            <stop offset="1"   stop-color="#fff" stop-opacity="0.14"/>
+          </linearGradient>
+          <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0.04"/>
+          </linearGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        </defs>
+
+        <!-- glass body (empty part above the tea) -->
+        <path d="M70 70 A330 30 0 0 1 730 70 L690 480 L110 480 Z" fill="url(#glassWall)"/>
+
+        <!-- tea in the glass -->
+        <path d="M81.3 104 L118 480 L682 480 L718.7 104 A318.7 28 0 0 1 81.3 104 Z" fill="url(#teaBody)"/>
+        <path d="M81.3 104 L118 480 L682 480 L718.7 104 A318.7 28 0 0 1 81.3 104 Z" fill="url(#edgeShade)"/>
+
+        <!-- back rim of the glass -->
+        <ellipse cx="400" cy="70" rx="330" ry="30" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
+
+        <!-- tea surface -->
+        <ellipse cx="400" cy="104" rx="318.7" ry="28" fill="url(#teaSurface)"/>
+        <ellipse cx="400" cy="104" rx="318.7" ry="28" fill="none" stroke="rgba(255,225,170,0.35)" stroke-width="1"/>
+        <ellipse cx="330" cy="100" rx="130" ry="7" fill="rgba(255,235,190,0.28)" filter="url(#soft)"/>
+
+        <!-- a few tiny bubbles along the edge -->
+        <g fill="rgba(255,235,190,0.5)">
+          <circle cx="150" cy="116" r="1.1"/><circle cx="156" cy="118" r="0.8"/>
+          <circle cx="640" cy="114" r="1"/><circle cx="634" cy="117" r="0.7"/>
+        </g>
+
+        <!-- front rim: brighter, closer to us -->
+        <path d="M70 70 A330 30 0 0 0 730 70" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M82 72 A318 26 0 0 0 718 72" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+
+        <!-- glass walls + highlights -->
+        <path d="M70 70 L110 480" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" fill="none"/>
+        <path d="M730 70 L690 480" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" fill="none"/>
+        <path d="M122 120 L146 470" stroke="url(#hl)" stroke-width="13" stroke-linecap="round" fill="none" filter="url(#soft)"/>
+        <path d="M672 130 L682 470" stroke="url(#hl)" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.5" filter="url(#soft)"/>
+      </svg>
+
+      <div class="steam" aria-hidden="true">
+        <span class="puff"></span><span class="puff"></span><span class="puff"></span>
+        <span class="puff"></span><span class="puff"></span><span class="puff"></span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <h1>
+      <span class="role"><span class="word">برنامه‌نویس</span><span class="caret" aria-hidden="true"></span></span>
+    </h1>
+
+    <p class="name">سینا میرهادی</p>
+
+    <nav aria-label="راه‌های ارتباطی">
+      <ul class="links">
+        <li>
+          <a class="circle circle--active" href="https://t.me/forexamplesina" target="_blank" rel="noopener noreferrer me" aria-label="تلگرام سینا میرهادی">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 3.5 2.8 10.7c-.6.2-.6 1 0 1.2l4.6 1.4 1.8 5.5c.2.5.8.7 1.2.4l2.6-2.1 4.4 3.3c.5.4 1.2.1 1.3-.5l2.4-15c.1-.7-.6-1.2-1.2-.9z"/><path d="M7.6 13.3 17 7.5"/></svg>
+          </a>
+        </li>
+        <li>
+          <span class="circle circle--disabled" role="link" aria-disabled="true" aria-label="گیت‌هاب سینا میرهادی (غیرفعال)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </span>
+        </li>
+        <li>
+          <span class="circle circle--disabled" role="link" aria-disabled="true" aria-label="لینکدین سینا میرهادی (غیرفعال)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </span>
+        </li>
+        <li>
+          <a class="circle circle--active" href="mailto:sinamirhadi.org@gmail.com" aria-label="ایمیل سینا میرهادی">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
+
+</body>
 </html>
